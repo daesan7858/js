@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // js 객체 : {}  ->  data 생성
+        var product = {
+            제품명 : '새우깡',
+            유형 : '스낵',
+            성분 : ['새우조금','밀가루','설탕'],
+            무게 : 300,
+            제조사 : '농심',
+            출력 : function() {
+                let msg = '';
+                msg += this.제품명 + ','
+                msg += this.유형 + ','
+                msg += this.무게
+                alert(msg)
+            }
+        }
+        product.제조일 = new Date() // 객체의 속성 추가
+        console.log(product)
+        product.출력()
+        alert(product.제품명 + product.제조일.toLocaleDateString())
+
+        let json = JSON.stringify(product)   // 객체를 JSON(문자열 data)으로 변경 + 함수는 사라짐
+        console.log(product)
+        console.log(json)
+        
+        let productObj = JSON.parse(json)   // json을 js object(객체)로 변경
+        console.log(productObj)  // 단 JSON으로 변경된 과정에서 함수가 날라갔기에, 여기엔 '출력'함수가 사라짐
+        productObj.인쇄 = function() {
+            alert(productObj.제품명 + '을(를) 만듭니다')
+        }
+        productObj.인쇄()
+    </script>
+</head>
+<body>
+    
+</body>
+</html>

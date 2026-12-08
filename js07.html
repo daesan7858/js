@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="output"></div>
+    
+    <script>
+        const outputEl = document.querySelector("#output")
+
+        // 함수의 인자가 함수일 때 'callback 함수'라고 함
+        // setInterval(익명함수(function(){}), 시간(1/1000 초))
+        // 시간이 지나면 함수를 반복적으로 자동으로 호출한다
+        let id = setInterval(() => {
+            outputEl.innerHTML = (new Date()).toLocaleString();
+        }, 1000);
+
+        // function() {} -> 이걸 대체하고 있는 람다식 () => {}
+        // setTimeout(함수, 시간) : 시간 이후에 한번만 작동
+        setTimeout(() => {
+            clearInterval(id)
+        }, 5*1000);
+    </script>
+</body>
+</html>

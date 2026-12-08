@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <table border="1" width="800" height="300">
+        <tr>
+            <td>1</td><td>2</td><td>3</td>
+        </tr>
+        <tr>
+            <td>4</td><td>5</td><td>6</td>
+        </tr>
+        <tr>
+            <td>7</td><td>8</td><td>9</td>
+        </tr>
+        <tr>
+            <td>10</td><td>11</td><td>12</td>
+        </tr>
+    </table>
+
+    <script>
+        const tdList = document.getElementsByTagName('td')
+        console.log(tdList);
+
+        /*
+        // 12 개의 td에 onclick 이벤트를 연결한다
+        for(let i=0; i < tdList.length; i++) {
+            // onclick: 왼쪽 버튼 클릭만 체크
+            // onmouseup: 버튼 종류를 구분
+            tdList[i].onmouseup = function() {
+                // 0,1,2 : 왼쪽,휠,오른쪽
+                if(event.button == 2) {
+                    alert('오른쪽 버튼을 클릭했습니다')
+                }
+                console.log(event)
+                alert( event.target.innerHTML )
+            }
+        } */
+
+        /*
+        // for each
+        for(let i in tdList) {
+            tdList[i].onclick = function() {
+                alert(tdList[i].innerHTML)
+            }
+        } */
+
+        /*
+        // for of
+        for (const td of tdList) {
+            td.onclick = function() {
+                alert(td.innerHTML)
+            }
+        } */
+
+
+        // td.onclick = function() {} 말고 요즘에는
+        // td.addEventListener('click',function(){}) 로 쓰도록 추천한다고 한다
+        // td.removeEventListener('click', argument.callee)  이벤트 취소하는거
+
+        const tdList1 = document.querySelectorAll('td')
+
+        tdList1.forEach(function(td) {
+            //console.log(td)
+            td.onclick = function(e) {
+                console.log(this)  // this == e.target    ( ==td )
+                //alert(td.innerHTML)
+                //alert(e.target.innerHTML)
+                alert(this.innerHTML)
+                this.onclick = null // 한번만 클릭하면 이벤트 초기화
+            }
+        })
+
+    </script>
+</body>
+</html>
