@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<script>
+  // Input Validation : Client side
+  window.onload = function() {
+	  const  formEl = document.querySelector('form')
+	  const  idEl   = document.querySelector('[name=id]')
+	  const  pwdEl  = document.querySelector('[name=pwd]')
+	  formEl.onsubmit = function() {
+		  if( idEl.value == "" ) {
+			  alert('아이디가 없습니다');
+		  	  return false;  // submit 이벤트 취소
+		  }	
+		  if( pwdEl.value == "" ) {
+			  alert('암호가 없습니다')
+			  return false;
+		  }
+		  return true
+	  }
+  }
+
+</script>
+</head>
+<body>
+   <h2>로그인</h2>
+  <form  action="js06.jsp"  method="GET" >
+  아이디<input type="text"   name="id" />
+  암호<input type="password" name="pwd" />
+  
+  <input type="submit" value="로그인(submit)" /><br>
+  <input type="image" src="" value="로그인(image)"/><br>
+  <button>로그인(button tag)</button><br>
+  <button type="submit">로그인(button tag2222)</button><br>
+  
+  <button type="button">로그인(button tag333)</button><br>
+  <input type="button" value="로그인(일반버튼)"><br>
+  </form>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+

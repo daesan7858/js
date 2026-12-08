@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Insert title here</title>
+<style>
+   table { 
+      width:80%; 
+      margin:0 auto; 
+      margin-top: 40px;
+   }
+   table, td        { 
+       border:1px solid black;
+       border-collapse: collapse;
+   }   
+   td {text-align: center;   }   
+       
+   [type="button"]  { color:red; }
+</style>
+<script>
+   window.onload = function() {
+	   const  numEl        = document.getElementById('num')
+	   const  num2El       = document.getElementById('num2')
+	   const  btnClickEl   = document.querySelector('[type="button"]')
+	   const  outputEl     = document.querySelector('#output')
+	   /* old 문법
+	   btnClickEl.onclick = function() { 
+		   alert('click')
+	   }
+	   */
+	   
+	   btnClickEl.addEventListener('click', function() {
+		  // alert('Click')
+		  let row   =  numEl.value
+		  let col   =  num2El.value
+		  
+		  let html  = '';
+		  html     += '<table>';
+		  let k     =  1;
+		  for(let i = 0; i < row ; i++ ) {
+			  html     += '<tr>';		  
+			  for (var j = 0; j < col; j++) {
+			      html    += '<td>' + k + '</td>';	
+			      k        = k + 1
+		      }	      
+			  html     += '</tr>';
+		  }
+		  html     += '</table>';	  
+		  
+		  outputEl.innerHTML = html;
+		  //btnClickEl.removeEventListener('click', arguments.callee)
+	   //} )	
+	   }, { once:false } );  // { once:ture } // 한번만 클릭된다
+	   
+   }
+
+</script>
+</head>
+<body>
+	Row:   <input type="number"  id="num"   value="3" />
+	Column:<input type="number"  id="num2"  value="4" />
+	<input type="button" value="Click" />
+	<div id="output"></div>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
