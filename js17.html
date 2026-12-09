@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <button>Click</button>
+    <div></div>
+
+    <script>
+        const buttonEl = document.querySelector('button')
+        const divEl = document.querySelector('div')
+        buttonEl.onclick = function() {
+            divEl.innerHTML='<h2>Hello</h2>'
+        }
+
+        // 동적(실행할 때)으로 생성된 tag 에 이벤트를 걸려고 할 때
+        // 조상 element를 찾아서 이벤트를 걸어주면 된다
+        const bodyEl = document.querySelector('body')
+        bodyEl.onclick = function(e) {
+            console.dir(e.target)
+            if(e.target.tagName == 'BUTTON') {
+                return;
+            }
+            let h2El = e.target // 클릭한 h2를 의미 e.target == this
+            alert(h2El.innerHTML)
+        } 
+        </script>
+</body>
+</html>

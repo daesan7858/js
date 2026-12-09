@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+    var str1 = "Window 는 나쁜 운영체제입니다\nWindow는 어려워요"
+    //alert(str1)
+    var str2 = str1.replace('Window', 'Linux')
+    //alert(str2)
+    var str3 = str1.replace(/Window/gim, 'Linux') 
+        // 패턴매칭
+        // g : 여러번 바꿔라
+        // i : 대소문자 무시
+        // m : 여러줄
+    //alert(str3)
+
+        var regExp = /^\d{3}-\d{3,4}-\d{4}$/;
+        alert(regExp.test('010-1234-5678'))
+
+        var regExp2 = /^\d{2}(0[1-9]|1[0-2])(0[1-9]|[12]\d|3[01])-[1-8]\d{6}$/
+
+        var emailExp = /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+        alert(email.Exp.test('ak.dcl7858@gmail.com'))
+
+    </script>
+</body>
+</html>

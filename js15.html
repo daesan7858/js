@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script>
+        // 생성자 함수: 첫글자 대문자 객체
+        function Student(name,kor,eng,mat) {
+            //Field
+            this.name = name
+            this.kor = kor
+            this.eng = eng
+            this.mat = mat
+            // 메소드
+            this.getTot = function() { //Getter 역할을 할 거임
+                return this.kor + this.eng + this.mat
+            }
+            this.getAvg = function() {
+                return (this.kor + this.eng + this.mat)/3  // js는 실수연산
+            }
+            this.toString = function() {
+                return this.name + ','
+                        + this.getTot().toFixed(2)
+                        + this.getAvg().toFixed(2)
+            }
+        }
+
+        // 학생정보 배열
+        let students = []
+        students.push(new Student('아이유', 100, 90, 90))
+        students.push(new Student('원이', 90, 80, 70))
+        students.push(new Student('미나미', 95, 80, 90))
+        students.push(new Student('제나', 100, 100, 100))
+
+        let output = '<ul>'
+        for (const student of students) {
+            output += '<li>' + student + '</li>'
+        }
+        output += '</ul>'
+
+        window.onload = function() {
+            const divEl = document.querySelector('div')
+            divEl.innerHTML = output
+        }
+    </script>
+</head>
+<body>
+    <div></div>
+</body>
+</html>
